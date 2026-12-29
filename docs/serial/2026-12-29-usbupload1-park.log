@@ -1,0 +1,37 @@
+
+# USB capture 2026-12-29T21:57:54.988591; no DTR/RTS ioctl
+# Sent once: nfc-pause
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=52700 NFC=1
+BOXBERT commissioning SD=1 DIAG NFC pause requested; wait for NFC=3; pending search needs a tag to complete
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=52700 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=52700 NFC=1
+
+# USB capture 2026-12-29T21:58:09.003763; no DTR/RTS ioctl
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=52700 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=52700 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=52700 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=52700 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=52700 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=52700 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=52700 NFC=1
+VOLUME requested=5 actual=5 commissioningMax=21
+VOLUME requested=4 actual=4 commissioningMax=21
+VOLUME requested=3 actual=3 commissioningMax=21
+VOLUME requested=2 actual=2 commissioningMax=21
+VOLUME requested=1 actual=1 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=0 running=0 config=1 heap=52692 NFC=1
+NFC parked: no pending command; safe for planned board reset
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=0 running=0 config=1 heap=52692 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=0 running=0 config=1 heap=52692 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=0 running=0 config=1 heap=52692 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=0 running=0 config=1 heap=52692 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=0 running=0 config=1 heap=52692 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=0 running=0 config=1 heap=52692 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=0 running=0 config=1 heap=52692 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=0 running=0 config=1 heap=52336 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=0 running=0 config=1 heap=52692 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=0 running=0 config=1 heap=52692 NFC=3

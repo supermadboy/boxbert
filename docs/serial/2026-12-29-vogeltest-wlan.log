@@ -1,0 +1,15 @@
+
+# USB capture 2026-12-29T21:41:08.162361; no DTR/RTS ioctl
+# Sent once: radio-wifi
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=6 running=0 config=1 heap=36240 NFC=1
+BOXBERT commissioning SD=1 RADIO step=begin mode=1 heap=36240
+RADIO step=wifi-stop mode=1 heap=36240
+RADIO step=drop-peer mode=1 heap=36240
+BLE t=613168 event=radio-switch detail=0 peer=65535 sub=0 auth=0 rx=0 tx=0 heap=36240 maxAlloc=19444
+RADIO step=advertising-stop mode=1 heap=36240
+RADIO step=nimble-deinit mode=1 heap=36240
+RADIO step=deinit-ok mode=1 heap=100368
+DIAG radio WiFi
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=53344 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=53344 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=1 volume=6 running=0 config=1 heap=53344 NFC=1

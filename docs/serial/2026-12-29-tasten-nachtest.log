@@ -1,0 +1,111 @@
+
+# USB capture 2026-12-29T20:56:43.694819; no DTR/RTS ioctl
+# Sent once: diag
+DIAG SD=1 I2S=1 playback=4 volume=11 heap=36204 maxAlloc=17396 psram=839084 config=1 revision=243
+DIAG tag0 song='/arcade-music-loop.mp3' exists=1 intro=''
+DIAG tag1 song='/happy-tune.mp3' exists=1 intro=''
+DIAG entry 'arcade-music-loop.mp3' bytes=549988 dir=0
+DIAG entry 'pups01.mp3' bytes=10702 dir=0
+DIAG entry 'test440.mp3' bytes=13209 dir=0
+DIAG entry 'test880.mp3' bytes=13209 dir=0
+DIAG entry 'subbasesoft.mp3' bytes=48180 dir=0
+DIAG entry 'happy-tune.mp3' bytes=642028 dir=0
+DIAG entry 'fart.mp3' bytes=23461 dir=0
+DIAG entry '.boxbert' bytes=0 dir=1
+DIAG entry 'AUD-20231208-WA0004.mp3' bytes=2950790 dir=0
+DIAG GPIO5=1 GPIO6=1 GPIO11=1 NFC=1 IRQ12=1 pauseRequested=0
+BLE t=148374 event=inspect detail=0 peer=65535 sub=0 auth=0 rx=0 tx=0 heap=36204 maxAlloc=17396
+DIAG END
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=11 running=0 config=1 heap=36204 NFC=1
+
+# USB capture 2026-12-29T20:56:54.592651; no DTR/RTS ioctl
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=11 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=11 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=11 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=11 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=11 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=11 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=11 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=11 running=0 config=1 heap=36204 NFC=1
+BUTTON id=2
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=11 running=0 config=1 heap=36204 NFC=1
+BUTTON id=3
+VOLUME requested=10 actual=10 commissioningMax=21
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=10 running=0 config=1 heap=36188 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=10 running=0 config=1 heap=36188 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=10 running=0 config=1 heap=36188 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=10 running=0 config=1 heap=36188 NFC=1
+
+# USB capture 2026-12-29T20:57:54.687957; no DTR/RTS ioctl
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=10 running=0 config=1 heap=36188 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=10 running=0 config=1 heap=36188 NFC=1
+VOLUME requested=9 actual=9 commissioningMax=21
+VOLUME requested=8 actual=8 commissioningMax=21
+VOLUME requested=7 actual=7 commissioningMax=21
+VOLUME requested=5 actual=5 commissioningMax=21
+VOLUME requested=4 actual=4 commissioningMax=21
+VOLUME requested=3 actual=3 commissioningMax=21
+VOLUME requested=2 actual=2 commissioningMax=21
+VOLUME requested=1 actual=1 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=36180 NFC=1
+VOLUME requested=0 actual=0 commissioningMax=21
+BUTTON id=3
+VOLUME requested=0 actual=0 commissioningMax=21
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=36200 NFC=1
+BUTTON id=2
+BUTTON id=5
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=36200 NFC=1
+BUTTON id=8
+BUTTON id=9
+TAG index=0
+START requested song='/arcade-music-loop.mp3' intro='' I2S=1 SD=1 heap=36152 psram=839084
+[audio] info: Reading file: "/arcade-music-loop.mp3"
+[audio] info: MP3Decoder has been initialized
+[audio] info: File-Size: 549988
+[audio] info: ID3 framesSize: 373
+[audio] info: ID3 version: 2.4
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=1 config=1 heap=30504 NFC=1
+[audio] info: Duration (s): 34
+[audio] info: Bitrate (b/s): 129321
+[audio] info: stream ready
+[audio] info: syncword found at pos 0
+[audio] info: MPEG-1 Layer III
+[audio] info: Audio-Data-Start: 373
+[audio] info: Audio-Length: 549615
+[audio] info: Channels: 2
+[audio] info: SampleRate (Hz): 44100
+[audio] info: BitsPerSample: 16
+ENCODER pressed GPIO5=0 playback=2 paused=0
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+
+# USB capture 2026-12-29T21:00:14.699361; no DTR/RTS ioctl
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1

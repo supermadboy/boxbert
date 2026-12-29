@@ -2,7 +2,74 @@
 
 ## In Arbeit / Nächste Schritte
 
-- [x] **Aktuell14.11.: RFID1Arcade / RFID2HappyTune gespeichert.**
+- [ ] **Übergabe 29.12., 22:20:** Zehn Tierdateien auf der Box; Nutzer meldet
+  nach der App-Anleitung „hab alles gemacht“. Readback Rev309, Gerät idle,
+  Tag 1 Arcade / Tag 2 Happy Tune, alle Tier-MP3 vorhanden. **Vor Hörtest auf
+  Volume 1 (zuletzt 14)**. Nächste Session zuerst App-Belegungen lesen und
+  tatsächliche Arcade-Reaktionen bestätigen. USB-`diag` zeigt keine
+  Buttonpfade; keine gespeicherten Zuordnungen ungefragt überschreiben.
+  Mini Gelb zurückgestellt, Mini Grün P16 und App-ID 1 → Grün bleiben separate
+  Arbeiten. Kein USB-Leser aktiv. [Abschlussdiagnose](docs/serial/2026-12-29-sessionabschluss.log).
+
+- [ ] **BLE ohne erneutes Passworttippen (29.12.):** HTTPS-App lokal um
+  Autofill sowie explizite Passwortmanager-Auswahl/-Speicherung in
+  unterstützten Browsern ergänzt. Speicherung erst nach erfolgreicher
+  Verbindung; kein Passwort in App-Webstorage, kein Auth-Bypass. 84 Tests und
+  beide App-Builds grün. Nicht nach Hetzner ausgerollt; echte Android-Abnahme
+  des Passwortmanagers offen.
+
+- [ ] **USB-Upload + Tiergeräusche (29.12.):** USB-Wartungsupload in normalen
+  Player integriert (`boxbert-v1-commissioning-20261229-usbupload1`), offline
+  ohne Passwort/WLAN-Wechsel. 3 Python-Hosttests, C++-Framing-Test, 6 Node-Tests
+  und ESP32-Crosscompile grün, sechs Build-Artefakthashes geprüft:
+  `~/.cache/boxbert-usbupload1-20261229/manifest.json`. Nach NFC-Park3 am
+  Bootloader-Port verifiziert geflasht; `--info` bestätigt Kennung und SD/config.
+  Nach Korrektur des Clients (JSON-Antwort ohne Präfix, 120-Byte-Chunks)
+  `/tier-vogel.mp3` per USB erfolgreich committed und SD-Readback 51.826 B,
+  Rev281, Volume 1, Tag 1 Arcade / Tag 2 Happy Tune unverändert. Kein
+  Zuordnungsbefehl. Nutzer meldet Erfolg mit dem Vogelclip (Hörtest, kein USB-
+  Play-Mitschnitt). Neun weitere Tierdateien per USB bestätigt und zurückgelesen:
+  alle zehn `tier-*.mp3` je 51.826 B, Rev296, Tagpfade unverändert. Keine
+  Tastenbelegung durch Upload geändert; übrige Hörtests und Belegungen offen.
+  Volume 10 im Readback, vor Hörtest auf 1. Gelb erst nach bestätigter
+  Umbelegung drücken (vorheriger Pups-Pfad/Neustart). Zehn MP3s mit
+  Quellen/Einzellizenzen: [assets/sounds/](assets/sounds/README.md).
+  [Anleitung](docs/usb-upload.md) · [Geräteprotokoll](docs/testprotokoll-usb-upload-2026-12-29.md).
+
+- [ ] **Tasten-Nachtest 29.12.:** Alle zehn Arcade-Knöpfe über Player- und
+  Rohdiagnose zusammen erkannt, fünf Arcade-IDs im Player noch offen. Encoder
+  erkannt; Zusatzkippschalter IO11, Mini Rot P15 und Mini Grün neu P16 in der
+  Rohdiagnose bestätigt. Player nutzt für Mini Grün noch P17. Mini Gelb nach
+  GND-Neuverkabelung weiterhin ohne Signal; Nutzer stellt die stromlose
+  Prüfung und Zuordnung vorerst zurück. Hauptschalter nicht getestet.
+  Normaler Player nach passiv bestätigtem `INPUT-DIAG v1` aus dem verifizierten
+  `~/.cache/boxbert-build-uluu6evy/manifest.json` zurückgeflasht. SD/I2S/config=1,
+  NFC=1, Volume 1; Arcade/Happy Tune und acht MP3 ausgelesen, kein `demo-songs`.
+  Beide physischen NFC-Tags lösen den richtigen SD-/Decoderstart aus; Nutzer
+  bestätigt Ton/TFT knapp, ohne Anzeigetext. Gelb 30 mm (ID 1) und Weiß 30 mm
+  (ID 4) im Player erneut ohne Ereignis; IDs 6, 7, 10 in dieser Runde bewusst
+  zurückgestellt. Zuerst Gelb 30 mm mit isoliertem AW-Einzelread-Kandidaten
+  `boxbert-v1-commissioning-20261229-awports1` prüfen, keine Mappingänderung.
+  Kandidat nach NFC=3 erfolgreich geflasht; SD/I2S/config/NFC=1, Volume 1,
+  Arcade/Happy Tune unverändert. Gelb 30 mm jetzt als `BUTTON id=1` belegt;
+  zugeordnetes `pups01.mp3` öffnet, danach Neustart vor `stream ready`.
+  Im Leerlauf reproduziert; USB-Neuanmeldung und Nutzerbeobachtung des
+  Display-Neustarts. Gegenprobe am selben Build: Tag 2 / Happy Tune läuft,
+  Nutzer bestätigt Ton/TFT, kein Neustart im Mitschnitt (Startlevel 3, nicht 1).
+  Gelb vorerst nicht erneut auslösen. `pups01.mp3` aus verfügbarer Kopie nur
+  lesend prüfen oder Resetgrund nachträglich über USB-Diagnose erfassbar machen.
+  ID 4 kann unbelegt Volume+ auslösen. Alternativer Tierlaut für Einzeltest
+  lokal vorbereitet: `~/.cache/boxbert-sfx/vogel-test.mp3` (Mixkit Sound Effect
+  23, „Little bird calling chirp“, Mono/44,1 kHz/128 kbit/s, PC-Dekodierung
+  OK). Noch nicht hochgeladen/auf Box abgespielt. Zuerst über Dateiliste
+  unverknüpft bei Volume 1 testen, keine Belegung ändern.
+  [Rückflash-Protokoll](docs/testprotokoll-player-rueckflash-2026-12-29.md). Mini Grün P16 und App-ID 1=Grün getrennt
+  behandeln, keine gespeicherten Zuordnungen blind migrieren. Weitere offene
+  Arbeiten (Handy/BLE/Upload, Versorgung/Hauptschalter/Boost/Sleep) getrennt
+  abarbeiten; Boost-Pull-down nicht mit unverändertem Demo-Player einbauen.
+  [Protokoll](docs/testprotokoll-tasten-nachtest-2026-12-29.md).
+
+- [x] **14.11.: RFID1 Arcade / RFID2 Happy Tune gespeichert.**
   Nutzer hat ausdrücklich korrigiert: „ich will happy tune auf2“. Daraufhin
   `demo-songs` gezielt ausgeführt, Erfolg/SD-Readback Revision151, beideDateien
   vorhanden,Introsleer. USBTest10 startetHappyTune642028Bytes/Decoderbereit,
@@ -16,7 +83,7 @@
   HappyTune-Anfrage ist nicht die zuletzt bestätigte Vorführzuordnung; deshalb
   **`demo-songs` NICHT ausgeführt** (würdeTag2aufHappyTuneändern).
   NFC nach erneuterAuflage sauberPark3 geloggt,24Quell-/Runtime-/Configchecks und
-  alleArtefakthashes geprüft. **AktuellerFlash uluu6evy/20261114-demo1**,
+  alleArtefakthashes geprüft. **Damals geflasht: uluu6evy/20261114-demo1**,
   2561323ByteSketch/173468Globals,Core3.3.12/QSPI/NimBLE2.3.8,Boot1/max21.
   App-Port scheitert beiReenumeration; exaktgleicheArtefakte amBootloader-Port
   erfolgreichhochgeladen,Hashprüfungen/HardReset bestätigt. Danach SD/I2S/config1,

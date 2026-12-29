@@ -2,16 +2,21 @@
 #include <mbedtls/base64.h>
 #include "Hardware.h"
 #include "src/runtime/ReadModel.h"
+#include "src/runtime/UsbUpload.h"
 namespace boxbert::integrated {
+inline constexpr char FirmwareId[]="boxbert-v1-commissioning-20261229-usbupload1";
 class Rpc {
  public:
  Hardware& hw;ConfigStore& store;runtime::Radio radio=runtime::Radio::Wifi;
  uint32_t volumeRevision=0; // Successful explicit RPC volume writes supersede encoder drafts.
- runtime::UploadProgress progress;File upload;String temp,finalPath,uploadCategory;bool uploadBle=false,timedOut=false;uint32_t uploadAt=0;
+ enum class Source { Http, Ble, Usb };
+ runtime::UploadProgress progress;File upload;String temp,finalPath,uploadCategory;
+ Source uploadSource=Source::Http;bool timedOut=false;uint32_t uploadAt=0;
  Rpc(Hardware& h,ConfigStore& s):hw(h),store(s){}
  void abort(){upload.close();if(!temp.isEmpty())SD.remove(temp);temp="";finalPath="";progress.abort();}
  void tick(uint32_t now){if(progress.active&&uint32_t(now-uploadAt)>=30000){abort();timedOut=true;}}
- void disconnect(){if(progress.active&&uploadBle)abort();}
+ void disconnect(){if(progress.active&&uploadSource==Source::Ble)abort();}
+ void radioChanged(){if(progress.active&&uploadSource!=Source::Usb)abort();}
  static void error(JsonDocument& out,const char* code,const char* message){out.remove("result");out["ok"]=false;out["error"]["code"]=code;out["error"]["message"]=message;}
  static bool fields(JsonObjectConst a,std::initializer_list<const char*> names){if(a.size()!=names.size())return false;for(auto n:names)if(a[n].isUnbound())return false;return true;}
  bool media(JsonVariantConst v,bool empty=false){return stringValue(v)&&((empty&&!*v.as<const char*>())||hw.exists(v));}
@@ -22,13 +27,22 @@ class Rpc {
   if(isfinite(hw.voltage))out["batteryVoltage"]=hw.voltage;else out["batteryVoltage"]=nullptr;
   out["radio"]=radio==runtime::Radio::Wifi?"wifi":radio==runtime::Radio::Ble?"ble":"off";out["wifiConnected"]=WiFi.status()==WL_CONNECTED;
   out["ip"]=radio!=runtime::Radio::Wifi?"":WiFi.getMode()==WIFI_AP?WiFi.softAPIP().toString():WiFi.status()==WL_CONNECTED?WiFi.localIP().toString():"";
-  out["firmware"]="boxbert-v1-commissioning-20261114-demo1";out["configHealthy"]=store.ready&&!store.damaged;return true;
+  out["firmware"]=FirmwareId;out["configHealthy"]=store.ready&&!store.damaged;return true;
  }
- void execute(JsonVariantConst req,JsonDocument& out,bool ble){
+ void execute(JsonVariantConst req,JsonDocument& out,Source source){
   out.clear();out["id"]=req["id"].is<uint32_t>()?req["id"].as<uint32_t>():0;out["ok"]=true;
   auto fail=[&](const char* c,const char* m){error(out,c,m);};
   if(!req.is<JsonObjectConst>()||req.size()!=3||!req["id"].is<uint32_t>()||!req["id"].as<uint32_t>()||!stringValue(req["op"])||!req["args"].is<JsonObjectConst>()){fail("invalid","Expected {id:positive integer,op:string,args:object}");return;}
   const char* op=req["op"];JsonObjectConst a=req["args"];JsonObject result=out["result"].to<JsonObject>();
+  if(source==Source::Usb){
+   if(!strcmp(op,"usbInfo")){
+    if(a.size()){fail("invalid","usbInfo takes no arguments");return;}
+    result["protocol"]=1;result["firmware"]=FirmwareId;result["sd"]=hw.sd;
+    result["configHealthy"]=store.ready&&!store.damaged;result["playing"]=hw.playback==2||hw.paused;
+    result["uploadActive"]=progress.active;result["resetReason"]=unsigned(esp_reset_reason());return;
+   }
+   if(!runtime::usbUploadOperation(op)){fail("unknown","Not a USB upload operation");return;}
+  }
   if(!strcmp(op,"read")){
    if(a.size()){fail("invalid","read takes no arguments");return;}
    if(!hw.sd){fail("sd","SD unavailable");return;}
@@ -52,13 +66,13 @@ class Rpc {
    for(int i=0;i<4;i++){char name[60];snprintf(name,sizeof(name),"/.boxbert/upload-%08lx.part",(unsigned long)esp_random());temp=name;if(!SD.exists(temp))break;temp="";}
    if(temp.isEmpty()){fail("sd","Cannot allocate temporary path");return;}
    upload=SD.open(temp,"w");if(!upload){temp="";fail("sd","Cannot create upload");return;}
-   progress.begin(a["size"]);uploadCategory=a["category"].as<String>();uploadBle=ble;timedOut=false;uploadAt=hw.activity=millis();result["offset"]=0;return;
+   progress.begin(a["size"]);uploadCategory=a["category"].as<String>();uploadSource=source;timedOut=false;uploadAt=hw.activity=millis();result["offset"]=0;return;
   }
   if(!strcmp(op,"uploadChunk")||!strcmp(op,"uploadCommit")||!strcmp(op,"uploadAbort")){
    bool chunk=!strcmp(op,"uploadChunk"),commit=!strcmp(op,"uploadCommit");
    if((chunk&&!fields(a,{"offset","data"}))||(!chunk&&a.size())){fail("invalid","Invalid upload arguments");return;}
    if(!progress.active){if(!commit&&!chunk){result["accepted"]=true;return;}fail(timedOut?"timeout":"incomplete","No active upload");return;}
-   if(ble!=uploadBle){fail("busy","Upload belongs to other transport");return;}uploadAt=hw.activity=millis();
+   if(source!=uploadSource){fail("busy","Upload belongs to other transport");return;}uploadAt=hw.activity=millis();
    if(chunk){
     if(!a["offset"].is<uint32_t>()||!stringValue(a["data"])){fail("invalid","Invalid chunk types");return;}
     if(a["offset"].as<uint32_t>()!=progress.offset){fail("offset","Unexpected offset");return;}

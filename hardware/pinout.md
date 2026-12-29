@@ -18,6 +18,8 @@ Anschlussplanungen.** Diagnose einzeln betätigt und mit Nutzerpositionen
 abgeglichen; keine endgültige Funktions-/UI-ID-Zuweisung. Gesamtfirmware
 `firmware/Config.h` und Gesamtfirmware inzwischen daran angepasst;
 Gerätenachweis für Gesamtfirmware separat, nicht aus Diagnose ableiten.
+**Nachtest 29.12.2026:** Mini Grün jetzt an P16 gemessen; die Firmware
+verwendet dafür weiterhin P17. Siehe `docs/testprotokoll-tasten-nachtest-2026-12-29.md`.
 Nachweis: `docs/testprotokoll-endaufbau-inputs.md`, Rohlog dort verlinkt.
 Positionen wie vom Nutzer beim Test bezeichnet.
 
@@ -33,7 +35,7 @@ Positionen wie vom Nutzer beim Test bezeichnet.
 | 24 mm Grün über Gelb | AW P11 |
 | 44 mm Rot unten rechts | AW P13 |
 | 44 mm Blau über Rot | Feather IO6 |
-| Mini Grün rechts neben Mini Gelb | AW P17 |
+| Mini Grün rechts neben Mini Gelb | AW P16 (29.12.2026 einzeln bestätigt; früher P17) |
 | Mini Rot rechts neben Mini Grün | AW P15 |
 | Mini Gelb ganz links | offen, kein Wechsel erkannt |
 | Encoder-Taster | Feather IO5 |

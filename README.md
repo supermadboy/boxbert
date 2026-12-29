@@ -12,6 +12,9 @@ microSD. Steuerung per React-PWA im WLAN.
 Agenten bestellen nichts, Daddelbert bestellt selbst. Kindersicherheit
 hat Vorrang.
 
+- [MP3-Upload per USB](docs/usb-upload.md) – ab dem USB-Upload-Firmwarebuild.
+- [Zehn Tiergeräusche mit Quellen und Lizenzen](assets/sounds/README.md).
+
 ## Status
 
 - [x] Projektstruktur, AGENTS.md, BOM, Entscheidungen

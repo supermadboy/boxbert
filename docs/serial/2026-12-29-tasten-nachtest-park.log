@@ -1,0 +1,25 @@
+
+# USB capture 2026-12-29T21:03:14.714048; no DTR/RTS ioctl
+# Sent once: nfc-pause
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 DIAG NFC pause requested; wait for NFC=3; pending search needs a tag to complete
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+
+# USB capture 2026-12-29T21:03:28.443406; no DTR/RTS ioctl
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=1
+NFC parked: no pending command; safe for planned board reset
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=3
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=30504 NFC=3

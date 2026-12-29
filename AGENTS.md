@@ -19,11 +19,38 @@ Das entschuldigt **keine** Regel weiter unten: Pins nie aus dem Gedächtnis,
 Kindersicherheit und „Daddelbert bestellt" gelten immer — die Persona ändert,
 wie erklärt wird, nicht was gilt.
 
+**Aktueller Geräteflash 29.12.2026: Player mit USB-Upload und AW-Einzelreads.**
+`~/.cache/boxbert-usbupload1-20261229/manifest.json` (`boxbert-v1-commissioning-20261229-usbupload1`),
+nach NFC-Park3 am Bootloader-Port verifiziert hochgeladen. USB-Upload der zehn
+`/tier-*.mp3` (je 51.826 B) mit 120-Byte-Chunks und SD-Readback Rev296.
+Vogel-Hörtest vom Nutzer bestätigt. Nach dem Tier-Upload meldet der Nutzer
+„hab alles gemacht“; genaue Arcade-Belegungen und Einzeltests noch per App
+prüfen, nicht automatisch überschreiben. Abschlussdiagnose: Rev309,
+**Volume 14 vor dem nächsten Hörtest auf 1 reduzieren**, idle, SD/I²S/config/
+NFC=1, Tag 1 Arcade / Tag 2 Happy Tune unverändert. Kein USB-Leser aktiv.
+Keine Tasten- oder NFC-Belegung durch den Agenten geändert. Beim AW-Nachtest lieferte
+Gelb 30 mm `BUTTON id=1`, danach Neustart beim Start von `pups01.mp3` (offen).
+Vorher wurde `INPUT-DIAG v1` durch den normalen Referenzplayer
+`~/.cache/boxbert-build-uluu6evy/manifest.json` (`boxbert-v1-commissioning-20261114-demo1`)
+ersetzt; beide Tags mit SD-/Decoderstart, Ton/TFT knapp durch Nutzer bestätigt.
+Readback nach Kandidatenflash: SD/I2S/config=1, NFC=1, Volume 1, Tag 1 Arcade /
+Tag 2 Happy Tune unverändert; kein `demo-songs`. Vor jedem weiteren Flash laufenden
+Stand prüfen und bei aktivem Player PN532-Parkregel beachten. Keine SD-Inhalte,
+Tag- oder Button-Zuordnungen ändern. Alle zehn Arcade-Knöpfe über Rohdiagnose und
+Player zusammen erkannt, fünf davon noch nicht im Player nachgewiesen; Encoder,
+Mini Rot (P15), Mini Grün (**P16**, Player noch P17) und Zusatzkippschalter
+(IO11) erkannt. **Mini Gelb auf Nutzerwunsch zurückgestellt**; auch nach
+GND-Neuverkabelung ohne Rohsignal, kein Defektnachweis. Hauptschalter nicht
+getestet. Boost-Pull-down nicht ohne passende Firmware einbauen.
+Weiterarbeit: `To-Do.md`, Nachweise: `docs/testprotokoll-player-rueckflash-2026-12-29.md`
+und `docs/testprotokoll-tasten-nachtest-2026-12-29.md`.
+Die folgenden Flashangaben vom November sind Historie.
+
 **Status 04.10.2026: Etappen 0–5 als Breadboard-Meilensteine bestanden.**
 Etappe 4: zwei NFC-Tags wechseln SD-Musik, optimierter Hoertest bestaetigt.
 Etappe 5: Handy-Webseite, MP3-Upload, Tag-Zuordnung und Wiedergabe laut
 Nutzer erfolgreich, Zuordnung **und Wiedergabe nach RESET** bestaetigt.
-**Aktueller Geräteflash 13.11.2026:** `firmware/boxbert/`, Kennung
+**Historischer Geräteflash 13.11.2026:** `firmware/boxbert/`, Kennung
 `boxbert-v1-commissioning-20261113-v21-blefix1`,Core3.3.12/QSPI,NimBLE2.3.8.
 Gemessene Eingänge in `hardware/pinout.md`, Einzeltests inkl. leiser
 Encoder-Lautstärkeregelung bestätigt. Gesamtstand bootet mit SD/PSRAM/AW/
@@ -41,7 +68,7 @@ Vor neuem Flash `nfc-pause` und
 NFC=3/parked abwarten, ggf.Tag für ausstehende Suche auflegen. Vor Volume12-
 Flash Park3 erstmals bestätigt, danach neuer Build erfolgreich gestartet.
 Neuestes Protokoll: `docs/testprotokoll-nfc-integration-2026-11-13.md`. Stick fehlt.
-**AktuellerGeräteflash14.11. fürVorführung:** uluu6evy, Kennung
+**Historischer Geräteflash 14.11. für Vorführung:** uluu6evy, Kennung
 `boxbert-v1-commissioning-20261114-demo1`,2561323ByteSketch/173468Globals,
 Core3.3.12/QSPI/NimBLE2.3.8,Boot1/max21,NFCaktiv. Nach echtemPark3/24Sourcechecks/
 Artefakthashes amBootloader-Port erfolgreichhochgeladen. Danach SD/I2S/config1,

@@ -1,0 +1,60 @@
+
+# USB capture 2026-12-29T21:16:22.792515; no DTR/RTS ioctl
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=5 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=5 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=5 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=5 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=5 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=5 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=5 running=0 config=1 heap=36204 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=5 running=0 config=1 heap=36204 NFC=1
+VOLUME requested=4 actual=4 commissioningMax=21
+VOLUME requested=3 actual=3 commissioningMax=21
+VOLUME requested=2 actual=2 commissioningMax=21
+VOLUME requested=1 actual=1 commissioningMax=21
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=1 running=0 config=1 heap=36204 NFC=1
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+VOLUME requested=0 actual=0 commissioningMax=21
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=0 running=0 config=1 heap=36196 NFC=1
+NFC UID=01:8C:F1:6E
+TAG index=1
+START requested song='/happy-tune.mp3' intro='' I2S=1 SD=1 heap=36156 psram=839084
+[audio] info: Reading file: "/happy-tune.mp3"
+[audio] info: MP3Decoder has been initialized
+[audio] info: File-Size: 642028
+[audio] info: ID3 framesSize: 44
+[audio] info: ID3 version: 2.4
+VOLUME requested=1 actual=1 commissioningMax=21
+[audio] info: Duration (s): 40
+[audio] info: Bitrate (b/s): 128396
+[audio] info: stream ready
+[audio] info: syncword found at pos 0
+[audio] info: MPEG-1 Layer III
+[audio] info: Audio-Data-Start: 44
+[audio] info: Audio-Length: 641984
+[audio] info: Channels: 2
+[audio] info: SampleRate (Hz): 44100
+[audio] info: BitsPerSample: 16
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=1 running=1 config=1 heap=30500 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=1 running=1 config=1 heap=30500 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=1 running=1 config=1 heap=30500 NFC=1
+BOXBERT commissioning SD=1 PSRAM=1 AW=1 Gauge=1 radio=2 volume=1 running=1 config=1 heap=30500 NFC=1

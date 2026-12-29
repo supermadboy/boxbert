@@ -37,7 +37,16 @@ class Hardware {
  volatile uint8_t encoderState=3;volatile int encoderEdges=0;
  static void encoderEdge(void* arg);
  bool writeAw(uint8_t reg,uint8_t value){Wire.beginTransmission(0x58);Wire.write(reg);Wire.write(value);return Wire.endTransmission()==0;}
- bool readAw(uint16_t& v){Wire.beginTransmission(0x58);Wire.write(0);if(Wire.endTransmission(false))return false;if(Wire.requestFrom(uint8_t(0x58),uint8_t(2))!=2)return false;v=Wire.read();v|=Wire.read()<<8;return true;}
+ bool readAwPort(uint8_t reg,uint8_t& value){
+  Wire.beginTransmission(0x58);Wire.write(reg);
+  if(Wire.endTransmission(false)!=0||Wire.requestFrom(uint8_t(0x58),uint8_t(1))!=1)return false;
+  int byte=Wire.read();if(byte<0)return false;value=uint8_t(byte);return true;
+ }
+ bool readAw(uint16_t& v){
+  // Select each input register explicitly, as in the verified INPUT-DIAG sketch.
+  uint8_t lo,hi;if(!readAwPort(0x00,lo)||!readAwPort(0x01,hi))return false;
+  v=uint16_t(lo)|(uint16_t(hi)<<8);return true;
+ }
  // V1 semantics (docs/entscheidungen.md): removal does not clear the last UID;
  // the same UID requires an intervening different UID, never an automatic EOF loop.
  struct NfcBus {

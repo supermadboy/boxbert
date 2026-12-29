@@ -367,6 +367,26 @@ Keine Kartenintegritäts-/Dauerprüfung daraus ableiten. Belege:
 
 ## AW9523 (GPIO-Expander)
 
+- **29.12.2026, eigener Tasten-Nachtest:** Die Player-Statuszeile `AW=1`
+  erschien auch im gezielten Versuch ohne `BUTTON`-Ereignis für 44 mm Rot
+  (laut Zuordnung P13), während andere AW-Tasten zuvor erkannt wurden.
+  `AW=1` ist kein Nachweis einzelner Eingänge; Rohflanken separat prüfen.
+  [Test und Rohlog](testprotokoll-tasten-nachtest-2026-12-29.md).
+- **29.12.2026, eigener Player-Nachtest:** Die fünf Arcade-Tasten ohne
+  bisherigen Player-Nachweis liegen alle an Bank P1, die erkannten an P0
+  bzw. direkt am Feather. Gelb 30 mm und Weiß 30 mm erneut in der Rohdiagnose
+  belegt, im zurückgeflashten Player ohne Ereignis. Der Diagnosesketch und
+  [Adafruits `inputGPIO()`](https://github.com/adafruit/Adafruit_AW9523/blob/master/Adafruit_AW9523.cpp)
+  wählen 0x00 und 0x01 jeweils explizit; der bisherige Player las zwei Bytes
+  ab 0x00. [AW9523B-Datenblatt V2.4](https://doc.awinic.com/doc/202403/deffbf3b-7e7b-4ff6-8e91-fd85e2d845d5.pdf),
+  S. 16, beschreibt auch Mehrbyte-Reads; daraus folgt kein generelles
+  Burst-Verbot. Nach isoliertem Wechsel auf Einzelreads kam für Gelb 30 mm
+  `BUTTON id=1` an; beim anschließenden Medienstart zeigte das Board eine
+  Neuinitialisierung, im Leerlauf reproduziert (USB-Neuanmeldung und
+  Display-Neustart laut Nutzer). Resetgrund offen, keine Wiedergabe-
+  oder Gesamtfreigabe; keine Messung der alten Burst-Daten.
+  [Rückflash und Nachtest](testprotokoll-player-rueckflash-2026-12-29.md).
+
 - **GPIO-Modus und LED-Stromsenke unterscheiden (Herstellerprüfung,
   04.10.2026).** Adafruit zeigt GPIO-LED mit Widerstand; erst
   `AW9523_LED_MODE` bietet Konstantstrom-Senke (Kathode an Port),

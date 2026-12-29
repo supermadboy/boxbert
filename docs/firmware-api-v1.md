@@ -51,6 +51,12 @@ Aktueller Geräte-/Fehlerstand: `uebergabe-endaufbau-2026-11-11.md`.
 
 ## Gemeinsame RPC
 
+Seit dem Kandidaten `20261229-usbupload1` können die Upload-Operationen
+zusätzlich vom physischen USB-Port kommen. Dieser separate Wartungskanal
+akzeptiert ausschließlich Upload-Frames und `usbInfo`, keine übrigen RPCs.
+[USB-Protokoll und Benutzung](usb-upload.md). Der HTTP-/BLE-Vertrag bleibt
+unverändert.
+
 HTTP: authentifiziertes `POST /api/rpc`, JSON-Request `{id,op,args}`,
 JSON-Antwort `{id,ok:true,result}` oder `{id,ok:false,error:{code,message}}`.
 `id` positive Ganzzahl; `args` Objekt. HTTP Basic, Benutzer `boxbert`, nur

@@ -30,6 +30,7 @@ class Transport {
  QueueHandle_t bleEvents=nullptr;std::atomic<bool> bleOverflow{false};uint16_t peer=BLE_HS_CONN_HANDLE_NONE;
  bool subscribed=false,authenticated=false;String nonce,bleTx;size_t bleOffset=0;uint32_t nonceAt=0,bleAt=0,notifyAt=0;
  LineParser parser;StationFallback stationFallback;CredentialCommand usbCommand;
+ runtime::UsbUploadLine usbUploadLine;
  DiagnosticCommand diagnosticCommand;bool diagnosticPlaying=false;uint32_t diagnosticAt=0;
  static constexpr const char* Service="6f786265-7274-4000-8000-000000000001";
  class ServerCallbacks:public NimBLEServerCallbacks {
@@ -80,7 +81,7 @@ class Transport {
   if(path=="/")path="/index.html";staticFile=SD.open(String("/www")+path);if(!staticFile||staticFile.isDirectory()){staticFile.close();httpError(404,"unknown","SD web file not found");return;}
   httpTx=String("HTTP/1.1 200 OK\r\nContent-Type: ")+mime(path)+"\r\nContent-Length: "+staticFile.size()+"\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nCache-Control: no-store\r\n\r\n";httpWriting=true;httpOffset=0;httpAt=millis();
  }
- void executeHttp(){JsonDocument req,out;bool valid=parseStrictJson(req,httpBody.c_str());if(!valid){httpError(400,"invalid","Malformed JSON");return;}rpc.execute(req.as<JsonVariantConst>(),out,false);String body;serializeJson(out,body);if(body.length()>24576){httpError(503,"busy","Response exceeds limit");return;}respond(200,"application/json",body);}
+ void executeHttp(){JsonDocument req,out;bool valid=parseStrictJson(req,httpBody.c_str());if(!valid){httpError(400,"invalid","Malformed JSON");return;}rpc.execute(req.as<JsonVariantConst>(),out,Rpc::Source::Http);String body;serializeJson(out,body);if(body.length()>24576){httpError(503,"busy","Response exceeds limit");return;}respond(200,"application/json",body);}
  void httpTick(uint32_t now){
   if(!client){resetHttp();client=server.accept();if(!client)return;client.setNoDelay(true);httpAt=now;}
   if(uint32_t(now-httpAt)>5000){resetHttp();return;}
@@ -115,7 +116,7 @@ class Transport {
    if(!Rpc::fields(args,{"proof"})||!stringValue(args["proof"])||challenge.isEmpty()||uint32_t(millis()-nonceAt)>30000)Rpc::error(out,"auth","Missing, consumed or expired challenge");
    else{uint8_t hash[32];char hex[65];int rc=mbedtls_md_hmac(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256),(const uint8_t*)password.c_str(),password.length(),(const uint8_t*)challenge.c_str(),challenge.length(),hash);
     for(int i=0;i<32;i++)sprintf(hex+i*2,"%02x",hash[i]);authenticated=rc==0&&constantEqual(args["proof"].as<String>(),String(hex));if(authenticated){out["ok"]=true;out["result"]["authenticated"]=true;}else Rpc::error(out,"auth","Invalid proof");}
-  }else if(!authenticated)Rpc::error(out,"auth","hello / auth required");else rpc.execute(req.as<JsonVariantConst>(),out,true);
+  }else if(!authenticated)Rpc::error(out,"auth","hello / auth required");else rpc.execute(req.as<JsonVariantConst>(),out,Rpc::Source::Ble);
   bleResponse(out);
  }
  void bleTick(uint32_t now){
@@ -179,6 +180,13 @@ class Transport {
   diagnosticPlaying=true;diagnosticAt=millis();
   Serial.println("DIAG test issued at volume 1, maximum 20 seconds");
  }
+ void usbUploadRequest(bool ready){
+  JsonDocument req,out;
+  if(ready&&parseStrictJson(req,usbUploadLine.json()))rpc.execute(req.as<JsonVariantConst>(),out,Rpc::Source::Usb);
+  else{out["id"]=0;Rpc::error(out,"invalid","Malformed USB upload frame");}
+  // ArduinoJson clears its String destination; replies are plain JSON lines.
+  String reply;serializeJson(out,reply);Serial.println(reply);
+ }
  public:
  void (*commissioningButton)(int)=nullptr;
  Transport(Rpc& r):rpc(r){}
@@ -195,13 +203,17 @@ class Transport {
    trace("nimble-deinit");bool ok=NimBLEDevice::deinit(true);trace(ok?"deinit-ok":"deinit-failed");
    bleServer=nullptr;tx=nullptr;
   }
-  if(bleEvents)xQueueReset(bleEvents);rpc.abort();
+  if(bleEvents)xQueueReset(bleEvents);rpc.radioChanged();
   rpc.radio=mode;if(password.isEmpty()){rpc.radio=runtime::Radio::Off;return;}
   if(mode==runtime::Radio::Wifi){if(strlen(BOXBERT_WIFI_SSID)){WiFi.mode(WIFI_STA);WiFi.setHostname("boxbert");WiFi.begin(BOXBERT_WIFI_SSID,BOXBERT_WIFI_PASSWORD);stationFallback.start(millis());}else{WiFi.mode(WIFI_AP);if(!WiFi.softAP("Boxbert",password.c_str()))Serial.println("AP startup failed");}server.begin();}
   else if(mode==runtime::Radio::Ble){initBle();NimBLEDevice::startAdvertising();}
  }
  void tick(uint32_t now){
-  for(int budget=32;budget--&&Serial.available();){int c=Serial.read();if(c<0)break;if(usbCommand.feed(char(c))){
+  for(int budget=128;budget--&&Serial.available();){int c=Serial.read();if(c<0)break;
+   using Event=runtime::UsbUploadLine::Event;
+   auto frame=usbUploadLine.feed(char(c));
+   if(frame!=Event::Legacy){if(frame==Event::Ready||frame==Event::Invalid)usbUploadRequest(frame==Event::Ready);continue;}
+   if(usbCommand.feed(char(c))){
    if(password.isEmpty())Serial.println("Credentials unavailable: provisioning failed");
    else Serial.printf("Boxbert AP: Boxbert\nUser: boxbert\nDevice / AP password: %s\n",password.c_str());
   }
