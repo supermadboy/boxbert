@@ -41,6 +41,8 @@
 - [ ] **24-mm-Arcade-Taster** mit Heißkleber befestigen.
 - [ ] **Regler und weitere noch lose Bedienelemente** von unten befestigen.
   Heißkleber ist dafür angedacht, aber noch nicht festgelegt.
+- [ ] **Holzgehäuse der Box** schleifen.
+- [ ] **Noch fehlende Teile** am Gehäuse anleimen.
 
 ### Weitere offene Punkte
 
