@@ -2,6 +2,33 @@
 
 ## In Arbeit / Nächste Schritte
 
+### Feedback aus dem Live-Test und Wünsche für die Website (31.12.2026)
+
+- [ ] **Tasten reagieren zu spät (Priorität 1):** Zeit vom physischen
+  Tastendruck bis zum hörbaren Ton prüfen. Tastererkennung und Wiedergabestart
+  getrennt messen, bevor etwas geändert wird.
+- [ ] **Lautstärkeregler besser abstimmen:** Die leiseste hörbare Stufe ist
+  zu leise, die höchste nicht laut genug. Beide Enden und die Abstufung
+  dazwischen an der fertigen Box prüfen. Oben mehr Reserve vorsehen, sofern
+  die akustische Prüfung das erlaubt; hohe Stufen nur ohne Kind im Raum testen.
+- [ ] **Höhere Einschaltlautstärke:** Eine angenehm hörbare Startstufe
+  einstellen und nach Aus-/Einschalten prüfen, unabhängig vom zuletzt
+  eingestellten Pegel. Zielstufe beim Hörtest festlegen.
+- [ ] **Grundlautstärke aller Tondateien angleichen:** Neue Dateien beim
+  Upload automatisch nach wahrgenommener Lautstärke abgleichen, ohne
+  Clipping zu verursachen. Vorhandene Dateien gesammelt einbeziehen.
+  Hörvergleich bei gleicher Reglerstellung: Hund ist aktuell leiser als Kuh.
+- [ ] **Website: BLE-Verbindung ohne App-Passwort:** Im Browser die Box in
+  der Nähe auswählen und verbinden können, ohne ein Passwort einzutippen.
+  Der Wunsch gilt für BLE, nicht für WLAN oder den Fernzugriff. Nähe und
+  Kenntnis der Website nicht als Zugriffsschutz werten. Der bisherige
+  Passwortmanager-Ansatz ist dokumentiert, aber noch nicht live.
+- [ ] **`yt-dlp` als CLI-Tool für Boxbert prüfen:** Konkreten Einsatzzweck und
+  Einbindung noch festlegen. Nur eigene oder ausdrücklich für Download und
+  Nutzung freigegebene Inhalte vorsehen.
+
+### Weitere offene Punkte
+
 - [ ] **Übergabe 29.12., 22:20:** Zehn Tierdateien auf der Box; Nutzer meldet
   nach der App-Anleitung „hab alles gemacht“. Readback Rev309, Gerät idle,
   Tag 1 Arcade / Tag 2 Happy Tune, alle Tier-MP3 vorhanden. **Vor Hörtest auf
