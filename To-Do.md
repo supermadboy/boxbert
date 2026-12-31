@@ -26,6 +26,17 @@
 - [ ] **`yt-dlp` als CLI-Tool für Boxbert prüfen:** Konkreten Einsatzzweck und
   Einbindung noch festlegen. Nur eigene oder ausdrücklich für Download und
   Nutzung freigegebene Inhalte vorsehen.
+- [ ] **NFC: Derselbe Tag soll das Lied neu starten.** Aktuell startet die
+  Wiedergabe laut Live-Test erst beim Wechsel zwischen Tags erneut. Den Tag
+  abnehmen und denselben wieder auflegen: Das zugeordnete Lied soll von vorn
+  beginnen, auch wenn es noch läuft. Liegenlassen soll keinen Neustart
+  auslösen; der Wechsel auf einen anderen Tag soll weiterhin funktionieren.
+
+### Hardware-Nacharbeit von Hand (Daddelbert)
+
+- [ ] **24-mm-Arcade-Taster** mit Heißkleber befestigen.
+- [ ] **Regler und weitere noch lose Bedienelemente** von unten befestigen.
+  Heißkleber ist dafür angedacht, aber noch nicht festgelegt.
 
 ### Weitere offene Punkte
 
