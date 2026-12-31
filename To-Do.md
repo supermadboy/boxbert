@@ -31,6 +31,10 @@
   abnehmen und denselben wieder auflegen: Das zugeordnete Lied soll von vorn
   beginnen, auch wenn es noch läuft. Liegenlassen soll keinen Neustart
   auslösen; der Wechsel auf einen anderen Tag soll weiterhin funktionieren.
+- [ ] **Internetradio auf Boxbert:** Direkte Wiedergabe über das Heim-WLAN
+  ohne mitlaufendes Handy ausprobieren. Erster Vorschlag: Ein fester Sender
+  auf einem freien Arcade-Taster; einmal drücken startet, nochmal drücken
+  stoppt. Sender noch offen. NFC-Wiedergabe von SD bleibt offline nutzbar.
 
 ### Hardware-Nacharbeit von Hand (Daddelbert)
 
